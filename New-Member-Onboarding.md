@@ -7,8 +7,8 @@ _Note: The following resources will help to get started in learning about the to
 - [Version Control Introduction](version-control-introduction)
 
 #### ROS
-- [Introduction to ROS](ros-introduction)
-- [ROS Tutorials](ros-tutorials)
+- [Introduction to ROS2](ros2-introduction)
+- [ROS2 Tutorials](ros2-tutorials)
 
 #### Club Workflow & Best Practices
 - [Github Workflow](github-workflow)
