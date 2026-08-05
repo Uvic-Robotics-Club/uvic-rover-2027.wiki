@@ -14,8 +14,8 @@ This page documents the complete, validated setup for running our ROS2 Jazzy dev
 - VS Code extensions:
     - Remote - WSL
     - Dev Containers
-- usbipd-win (USB passthrough to WSL)
-- VcXsrv (X server for GUI apps)
+- [usbipd-win](https://github.com/dorssel/usbipd-win) (USB passthrough to WSL)
+- [VcXsrv](https://sourceforge.net/projects/vcxsrv/) (X server for GUI apps)
 ---
 ## 1) Install WSL Ubuntu 24.04
 Open **PowerShell (Admin)** and enable WSL:
