@@ -12,8 +12,8 @@ This page documents the complete, validated setup for running our ROS2 Jazzy dev
 ### Install these tools on Windows
 - Visual Studio Code (VS Code)
 - VS Code extensions:
- - Remote - WSL
- - Dev Containers
+    - Remote - WSL
+    - Dev Containers
 - usbipd-win (USB passthrough to WSL)
 - VcXsrv (X server for GUI apps)
 ---
