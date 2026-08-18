@@ -11,8 +11,6 @@
 - [Watchdog](watchdog)
 - [Ubiquiti Antenna Network](ubiquiti-antenna-network)
 - [Software Architecture for Movement-Based Hardware Systems](software-architecture-for-movement-based-hardware-systems)
-- [Camera Stack Configuration](camera-stack-configuration)
-- [Network Configuration](network-configuration)
 
 ### 4. Workflow Guides
 - [Managing Dependencies](comprehensive-guide-to-managing-dependencies-in-the-uvic-rover-ros-package)
