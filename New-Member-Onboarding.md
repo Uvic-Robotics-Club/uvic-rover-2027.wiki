@@ -14,6 +14,3 @@ _Note: The following resources will help to get started in learning about the to
 - [Github Workflow](github-workflow)
 - [Testing](testing)
 - [Documentation](documentation)
-
-#### System Diagram
-- [System Design Inspiration](system-design-inspiration)
