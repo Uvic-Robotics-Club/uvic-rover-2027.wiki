@@ -13,7 +13,7 @@
 - [Software Architecture for Movement-Based Hardware Systems](software-architecture-for-movement-based-hardware-systems)
 
 ### 4. Workflow Guides
-- [Managing Dependencies](comprehensive-guide-to-managing-dependencies-in-the-uvic-rover-ros-package)
+- [Managing Dependencies](comprehensive-guide-to-managing-dependencies)
 
 ### 5. Subsystems
 - [Drive System](drive-system)
