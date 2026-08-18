@@ -2,7 +2,7 @@
  
 The ZED2i is a stereo camera that provides high-definition 3D video and neural depth perception. Its core capabilities include depth sensing, positional tracking, object detection, and more.
  
-To use these features, the [ZED SDK](https://www.stereolabs.com/en-ca/developers) must be installed. The SDK is the underlying library that enables access to the camera's full feature set. Any system used with the ZED2i must meet the SDK's system requirements, documented in the [ZED documentation](https://www.stereolabs.com/docs/installation/specifications).
+To use these features, the [ZED SDK](https://www.stereolabs.com/en-ca/developers) must be installed. The SDK is the underlying library that enables access to the camera's full feature set. Any system used with the ZED2i must meet the SDK's system requirements, documented in the [ZED documentation](https://docs.stereolabs.com/docs/development/zed-sdk/specifications).
  
 The compiled system requirements for ZED SDK v4.x are:
  
