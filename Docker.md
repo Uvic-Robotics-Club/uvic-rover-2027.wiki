@@ -5,7 +5,7 @@ The key difference between virtual machines (VMs) and Docker containers is that 
 
 # How does Docker work? (In our context)
 To create a Docker container (a running instance of a pre-built environment), we use a Dockerfile.
-A Dockerfile defines the step-by-step instructions to build a Docker image, starting from a base image (e.g., Ubuntu 20.04) and adding all the dependencies and configurations needed for our application.
+A Dockerfile defines the step-by-step instructions to build a Docker image, starting from a base image (e.g., Ubuntu 24.04) and adding all the dependencies and configurations needed for our application.
 
 In this repository, the Dockerfile starts with the Ubuntu 24.04 base image, installs all required tools and dependencies, and then sets up ROS2 Jazzy (along with related ROS packages). Finally, it sources our ROS workspace so that when the container is launched, everything is ready to use. For example, after running the container, you can open its terminal and run any ros command without additional setup.
 
