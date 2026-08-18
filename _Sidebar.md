@@ -1,4 +1,4 @@
-# UVic Rover 2026 Wiki
+# UVic Rover 2027 Wiki
 - [Home](home)
 - [Table of Contents](table-of-contents)
 
