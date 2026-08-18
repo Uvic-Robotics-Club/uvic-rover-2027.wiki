@@ -1,7 +1,5 @@
 Welcome to the uvic-rover-2027 wiki!
 
-To navigate the wiki, head to the [Table of Contents](table-of-contents).
-
 # Contact
 Reach the club directly at [uvic.robotics@gmail.com](mailto:uvic.robotics@gmail.com).
 
