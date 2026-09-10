@@ -119,3 +119,24 @@ If there are ANY errors, common indicators could be the Dockerfile or .devcontai
 - `code .`: opens the current folder in VS Code (connected to WSL).
 - Rebuild/Reopen: builds the container image and connects VS Code into it.
 ---
+## 6) Configure VcZsrv for GUI applications
+GUI tools like RViz and rqt require a running Z server on Windows. The container is configured to forward its display to VCXsrv automatically via the WSL2 default gateway.
+
+### First-time VcXsrv setup
+1. Open XLaunch on Windows
+2. Choose the "Multiple Windows" display mode
+3. Display number should be set to 0
+4. Select Start no Client
+5. Check Disable Access Control AND do NOT check Native opengl
+6. Click Finish
+
+Now run the container. The Dockerfile is setup so that the terminal commands for .bashrc includes a section where the IP route is determined on a Windows Computer for seamless connection between container and desktop. This Dockerfile will need to be slightly altered for other OS systems.
+
+### To verify GUI forwarding
+Inside the container terminal, run:
+```
+xeyes
+```
+A small windows with a pair of eyes following your cursor should appear. If you get an error `Authorization required` or `Can't open display`: Ensure that VcXsrv is running correctly with the steps listed above.
+
+---
