@@ -120,7 +120,43 @@ If there are ANY errors, common indicators could be the Dockerfile or .devcontai
 - Rebuild/Reopen: builds the container image and connects VS Code into it.
 ---
 ## 6) Configure VcZsrv for GUI applications
-GUI tools like RViz and rqt require a running Z server on Windows. The container is configured to forward its display to VCXsrv automatically via the WSL2 default gateway.
+GUI tools like RViz and rqt require a running X server on Windows. The container reads your display address from a local .env file that is gitignored.
+
+The WSL2 default gateway IP (used to reach the Windows host) can change after every Windows reboot, so rather than setting it manually once, your WSL2 ~/.bashrc automatically writes the correct IP to the .env file every time a WSL2 terminal opens. By the time you open VS Code and start the container, the .env file is already up to date.
+
+### Set up Automatic DISPLAY
+This is a one-time setup in WSL2 that keeps your .env file up to date automatically on every WSL2 startup.
+
+Open your WSL2 ~/.bashrc (this is outside the container, in WSL2 itself):
+```bash
+nano ~/.bashrc
+```
+
+Add this block at the bottom, updating the path to match where you cloned the repo:
+```bash
+# Auto-update DISPLAY for ROS2 dev container
+WIN_IP=$(ip route show default | awk '/default/ {print $3; exit}')
+echo "DISPLAY=${WIN_IP}:0.0" > ~/repos/uvic-rover-2027/.devcontainer/.env
+```
+Save and exit, then apply it immediately:
+```bash
+source ~/.bashrc
+```
+
+**What this does:**
+- Every time you open a WSL2 terminal, it reads the current Windows host IP from the network route
+- It writes that IP into .devcontainer/.env in your repo
+- The container picks it up on the next start or rebuild — you never need to update it manually
+
+### Verify the .env file is correct
+After sourcing your .bashrc, check it was written correctly:
+```bash
+cat .devcontainer/.env
+```
+Expected output (your IP may differ):
+```
+DISPLAY=172.26.144.1:0.0
+```
 
 ### First-time VcXsrv setup
 1. Open XLaunch on Windows
@@ -130,7 +166,7 @@ GUI tools like RViz and rqt require a running Z server on Windows. The container
 5. Check Disable Access Control AND do NOT check Native opengl
 6. Click Finish
 
-Now run the container. The Dockerfile is setup so that the terminal commands for .bashrc includes a section where the IP route is determined on a Windows Computer for seamless connection between container and desktop. This Dockerfile will need to be slightly altered for other OS systems.
+### REBUILD THE CONTAINER!
 
 ### To verify GUI forwarding
 Inside the container terminal, run:
