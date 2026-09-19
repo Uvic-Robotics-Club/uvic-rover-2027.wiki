@@ -57,3 +57,23 @@ A state machine makes the allowed transitions explicit and enforces them in code
 The key benefit: if your watchdog fires, it calls a method (e.g., `fault()`) which would likely call `estop()` and then transitions the state to FAULT. And subsequent command attempts will raise an error immediately as the state is set to FAULT.
 
 # Command vs. Feedback Separation
+### Keep your topics clean
+Use separate ROS2 topics for commands (what you want the hardware to do) and feedback (what the hardware is actually doing). Never conflate these.
+
+**e.g.**
+|Direction|Topic Pattern|Message Content|
+|---------|-------------|---------------|
+|Command|`/arm/joint_command`|Target angles, velocities, torques|
+|Feedback|`/arm/joint_state`|Actual angles, velocities, current|
+|Status|`/arm/status`|State machine state, fault codes|
+
+This separation makes it easy to:
+- **Log:** Record the feedback topic to understand what actually happened during failure.
+- **Monitor:** A safety monitor node can subscribe to feedback and command topics simultaneously and raise an alarm if the two diverge beyond a threshold.
+- **Decouple senders:** High-level planners publish commands.
+
+**Feedback loops are hardware-side. Meaning that ideally, low-level position/velocity/torque control loop should run as close to the hardware as possible.**
+
+
+
+
