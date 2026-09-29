@@ -1,7 +1,6 @@
-ROS2 uses DDS (Data Distribution Service) for discovery and transport. Nodes find each other via a peer-to-peer discovery protocol — no central master. This is a major communication shift from ROS1 which means how nodes function in ROS2 are quite different from how they function in ROS1.
-
-- For a basic information on [Nodes, Topics, Messages](ROS-Basics)
+ROS2 is a framework we use to build the rover's software. Think of a rover, it has many different programs: it has to move, to see, to track, to grab and so on. ROS2 simplifies the communication aspect of the different programs talking to on another. It adds overhead, but makes it easier to code robotic software as ROS2 also comes with many CLI tools to help with simulation, debugging, logging as well as many different packages (with strong community support) to solve many robotics problems.
 
 ### ROS2 Topics/Concepts
+- [ROS Basics](ROS-Basics)
 - [ROS2 DDS](ROS2-DDS)
 
