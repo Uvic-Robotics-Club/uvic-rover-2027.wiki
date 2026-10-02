@@ -186,11 +186,3 @@ int main(int argc, char * argv[]) {
 ```
 
 > It is worth noting that the example is simple and doesn't cover any additional work that needs to get done in the CMakeLists.txt file. Without these, the package won't compile (and if Python, changes need to be made in a setup.py file).
-
-### When to use Actions vs Services vs Topics
-| | Topics | Services | Actions | 
-|-|--------|----------|---------|
-| Pattern | Continuous Stream | One-time request/response | Long-running task with feedback |
-| Use case | Sensor data, camera feed, commands | triggering actions, querying state | Navigate to position, move arm |
-| Cancellable | No  | No | Yes |
-| Feedback | Continuous | None | Continuous during execution |
