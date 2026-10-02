@@ -4,7 +4,7 @@ ROS2 is a framework we use to build the rover's software. Think of a rover, it h
 - [ROS Basics](ROS-Basics)
 - [ROS2 Services](ROS2-Services)
 - [ROS2 Actions](ROS2-Actions)
-    - [Topics vs Services vs Actions](https://docs.ros.org/en/foxy/How-To-Guides/Topics-Services-Actions.html)
+    - [Topics vs Services vs Actions](Topics-vs-Services-vs-Actions)
 - [Launch Files](ROS2-Launch-Files)
 - [Workspace Structure](ROS2-Workspace-Structure)
 - [ROS2 DDS](ROS2-DDS)
