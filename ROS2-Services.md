@@ -93,10 +93,3 @@ int main(int argc, char * argv[]) {
   return 0;
 }
 ```
-
-### When to use Services vs Topics
-| | Topics | Services |
-|-|--------|----------|
-| Pattern | Continuous Stream | One-time request/response |
-| Use case | Sensor data, camera feed, commands | triggering actions, querying state |
-| Waiting | No - fire and forget | Yes - clients wait for response |
