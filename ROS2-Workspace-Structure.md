@@ -91,7 +91,7 @@ rover_interfaces/
 Custom messages, services, and actions always live here. This keeps them accessible to every package without creating circular dependencies.
 
 ## Key Files
-**package.xml**
+#### package.xml
 This is the package manifest. It tells ROS2 what the package is and what it depends on. Every dependency your package uses must be declared here. If it isn't, the build system won't know to fetch it and your package will fail to build on a fresh install.
 
 ```xml
@@ -127,7 +127,7 @@ This is the package manifest. It tells ROS2 what the package is and what it depe
 ```
 A common mistake is adding a dependency in code but forgetting to declare it here. The package may build locally if the dependency happens to be installed but will fail on another machine.
 
-**CMakeLists.txt**
+#### CMakeLists.txt
 This is the build configuration file. It tells the build system how to compile the package, what to link against, and what to install. This is the most complex file in the package and the one most likely to cause confusing build errors if something is missing.
 ```
 cmake_minimum_required(VERSION 3.8)
@@ -178,7 +178,7 @@ The most common mistakes here are:
 - Adding a new dependency but forgetting to add it to both `find_package` and `ament_target_dependencies`
 - Forgetting to install a directory (launch, config) and then wondering why `ros2 launch` can't find the file
 
-**setup.py (Python packages)**
+#### setup.py (Python packages)
 The Python equivalent of CMakeLists.txt. Simpler but still requires attention when adding new nodes or data files.
 
 ```python
