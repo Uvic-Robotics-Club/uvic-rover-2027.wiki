@@ -11,8 +11,8 @@ ROS2 is a framework we use to build the rover's software. Think of a rover, it h
 - [ROS2 CLI Tools](ROS2-CLI-Tools)
 
 ### ROS2 Testing
-- [GTest in ROS2](gtest-ROS2)
-- [Pytest in ROS2](pytest-ROS2)
+- [GTest in ROS2 (C++)](gtest-ROS2)
+- [Pytest in ROS2 (Python)](pytest-ROS2)
 
 ### Packages
 - [image_transport](image_transport)
