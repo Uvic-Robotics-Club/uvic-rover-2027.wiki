@@ -30,7 +30,7 @@ Any student at UVic should be able to join the Software team, put in the work, a
 
 ### 6. Subsystems
 - [Drive System](drive-system)
-- [Arm Control System](arm-control-system)
+- [Arm System](arm-system)
 - [Perception System](perception-system)
 - [Odometry System](odometry-system)
 - [Communication System](communication-system)
