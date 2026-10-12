@@ -94,6 +94,8 @@ Operating the arm involves several interconnected components, including the phys
 
 This section documents the procedures required to configure, test, and debug these components. It should also record known issues and verified solutions to help future team members reproduce results and diagnose problems.
 
+[Avatar Motor Troubleshooting & Commissioning](avatar-motor-troubleshooting-and-commisioning)
+
 # Engineering Notes & Decisions
 
 This section records engineering investigations and decisions made during development.
