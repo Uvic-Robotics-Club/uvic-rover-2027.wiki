@@ -97,5 +97,3 @@ This section documents the procedures required to configure, test, and debug the
 # Engineering Notes & Decisions
 
 This section records engineering investigations and decisions made during development.
-
-It should include experimental results, debugging observations, design rationale, known limitations, and future work. Where appropriate, distinguish between observed behavior, suspected causes, and confirmed explanations so that future developers can understand both the conclusions and the evidence behind them.
