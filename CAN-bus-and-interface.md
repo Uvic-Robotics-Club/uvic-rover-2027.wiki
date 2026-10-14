@@ -22,7 +22,7 @@ The controller transmits CAN frames containing an identifier and a payload. The 
 
 For example, the controller might transmit a command to move an actuator to a target position. An actuator can also transmit feedback about its current position or operating state.
 
-CAN uses message arbitration to determine which message is transmitted first when multiple devices attempt to transmit simultaneously. This allows communication to be coordinated without requiring a central device to schedule every individual transmission.
+CAN uses message arbitration to determine which message is transmitted first when multiple devices attempt to transmit simultaneously. This allows communication to be coordinated without requiring a central device to schedule every individual transmission. Essentially the lower ID node wins with simultaneous messages and has dominant bits (0) overwrite recessive bits (1) when this occurs.
 
 The physical CAN network typically uses two signal wires, CAN High (CAN_H) and CAN Low (CAN_L) which carry differential signals. A correctly wired network also requires appropriate termination resistors, generally 120 ohms at each end of the main bus.
 
