@@ -76,6 +76,8 @@ There are two main directions for transferring data:
 
 For example, the controller might use an SDO upload to read a motor's configuration parameter, or an SDO download to change a supported parameter.
 
+An interesting comparison is TCP, in the sense that SDO's require a handshake exchange to download data. It has to follow a request/acknowledge pattern, which is why SDOs are reliable but have overhead.
+
 ### SDO transfer sizes
 SDOs support different transfer mechanisms:
 
@@ -109,7 +111,7 @@ TPDO and RPDO refer to the direction of data flow relative to the device, not to
 ### PDO transmission types
 PDOs can be configured to transmit under different conditions, depending on device support and configuration.
 
-- Synchronous transmission: PDO communication is coordinated with a SYNC event. Depending on the configured transmission type, data may be sent at each SYNC event or after a specified number of SYNC events.
+- Synchronous transmission: PDO communication is coordinated with a SYNC event. Depending on the configured transmission type, data may be sent at each SYNC event or after every nth SYNC events.
 - Event-driven or asynchronous transmission: PDOs are transmitted in response to configured events, changes, or timing conditions rather than being tied to every SYNC event.
 
 The appropriate transmission type depends on the application's timing and control requirements.
@@ -156,6 +158,8 @@ Object Dictionary entries can be accessed remotely through SDO communication whe
 For example, the controller can read an entry using an SDO upload or change a writable entry using an SDO download.
 
 PDOs provide another way to exchange selected Object Dictionary values. Rather than requesting each value individually, the controller and actuator can configure PDO mappings to transmit the required operational data efficiently.
+
+> When we say PDO mappings, we mean the OD entries hold the mappings of what a PDO payload could carry. For example, bytes 0-3 in the payload is configured mapping for position (as stated in OD), so if a PDO payload has written in bytes 0-3, the device understands what is being requested.
 
 This distinction is important:
 
