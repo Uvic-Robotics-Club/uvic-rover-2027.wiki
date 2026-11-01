@@ -18,7 +18,7 @@
 - **FR-1.1.4** Support **End-Effector mode** (IK) and **Joint mode** (per-joint).
 
 ### FR-1.2 Controller Integration
-- **FR-1.2.1** Logitech Extreme 3D Pro as primary input.
+- **FR-1.2.1** Xbox 360 Controller + Wireless Receiver as primary input.
 - **FR-1.2.2** Topics/messages:
 
 | Function              | Topic             | Message Type (suggestion)            | Dir |
