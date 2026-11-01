@@ -1,7 +1,7 @@
 # 1. Introduction
 
 ## 1.1 Purpose
-This document outlines guidelines, requirements, and design considerations for developing the Rover software system for CIRC 2026. It is a central reference for software architecture, subsystem responsibilities, assumptions, dependencies, and design constraints. It will evolve with development and testing.
+This document outlines guidelines, requirements, and design considerations for developing the Rover software system for CIRC 2027. It is a central reference for software architecture, subsystem responsibilities, assumptions, dependencies, and design constraints. It will evolve with development and testing.
 
 ## 1.2 Background
 Team experience ranges from beginner to intermediate. The initial framework references Daniel Snider’s ROS Rover architecture as a starting point.
