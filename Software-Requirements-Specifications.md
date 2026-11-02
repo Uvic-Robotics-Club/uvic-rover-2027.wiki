@@ -41,6 +41,7 @@
 - [4. External Interfaces](Software-Requirements-External-Interfaces)
 - [5. System Architecture and Technology Stack](Software-Requirements-System-Architecture-and-Tech-Stack)
 - [6. Hazard Analysis and Safety Requirements](Software-Requirements-Hazard-Analysis-and-Safety)
+   - [6.1 Objectives](Software-Requirements-Hazard-Analysis-and-Safety#61-objectives)
 - [7. Research and Documentation](Software-Requirements-Research-and-Documentation)
 - [8. Codebase and Maintainability](Software-Requirements-Codebase-and-Maintainability)
 - [9. References](Software-Requirements-References)
