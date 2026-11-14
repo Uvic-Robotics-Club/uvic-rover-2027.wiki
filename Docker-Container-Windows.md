@@ -160,11 +160,19 @@ DISPLAY=172.26.144.1:0.0
 
 ### First-time VcXsrv setup
 1. Open XLaunch on Windows
-2. Choose the "Multiple Windows" display mode
-3. Display number should be set to 0
-4. Select Start no Client
-5. Check Disable Access Control AND do NOT check Native opengl
-6. Click Finish
+2. Choose the "Multiple Windows" display mode. Make sure the display number is set to 0
+
+<img width="500" height="450" alt="multiple-windows-0" src="https://github.com/user-attachments/assets/cc44dfb1-2040-4714-9071-b76b0d9cead4" />
+
+3. Select Start no Client
+
+<img width="500" height="450" alt="start-no-client" src="https://github.com/user-attachments/assets/f06582af-800c-4cc3-8a78-c15dc532d7c5" />
+
+4. Check Disable Access Control AND do NOT check Native opengl
+
+<img width="500" height="450" alt="image" src="https://github.com/user-attachments/assets/58d50988-4818-47e4-9f79-a7882431a113" />
+
+5. Click Finish
 
 ### REBUILD THE CONTAINER!
 
