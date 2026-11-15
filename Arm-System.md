@@ -88,6 +88,9 @@ Inverse kinematics (IK) maps a desired end-effector pose to a suitable set of jo
 
 This functionality must integrate with the low-level Raspberry Pi controller while maintaining a clear separation between motion planning and actuator execution.
 
+- [Kinematics Fundamentals](arm-system-kinematics-fundamentals)
+- [ARM IK Implementation](arm-system-ik-implementation)
+
 # Setup, Testing & Troubleshooting
 
 Operating the arm involves several interconnected components, including the physical CAN bus, actuator communication interfaces, Raspberry Pi controller, Jetson ROS software, and launch/configuration files.
@@ -99,3 +102,5 @@ This section documents the procedures required to configure, test, and debug the
 # Engineering Notes & Decisions
 
 This section records engineering investigations and decisions made during development.
+
+- [Decisions Regarding IK](arm-system-decisions-regarding-ik)
