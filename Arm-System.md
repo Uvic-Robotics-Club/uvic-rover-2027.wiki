@@ -33,8 +33,8 @@ The following table summarizes the actuators currently documented.
 | Node ID | Joint | Model | Gear Ratio |
 | ------- | ----- | ----- | ---------- |
 | 1 | Turret | M5730 | 100:1 |
-| NA | Shoulder | NA | NA |
-| NA | Elbow | NA | NA |
+| 2 | Shoulder | NA | NA |
+| 3 | Elbow | NA | NA |
 | 4 | Wrist Roll | M4210 | 50:1 |
 | 5 | Wrist Pitch | M4210 | 50:1 |
 | 6 | Hand/Gripper Roll | M4210 | 50:1 |
