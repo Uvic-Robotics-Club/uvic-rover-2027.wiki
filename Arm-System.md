@@ -20,8 +20,8 @@ Based on the URDF and code for the arm system, I have settled on the following n
 | turret_joint | 0 |
 | shoulder_joint | 1 |
 | elbow_joint | 2 |
-| wrist_pitch_joint | 3 |
-| wrist_roll_joint | 4 |
+| wrist_roll_joint | 3 |
+| wrist_pitch_joint | 4 |
 | hand_joint | 5 |
 
 > Note: Joint indices are used by the software, whereas CAN node IDs identify individual actuators on the CAN network. These are separate identifiers.
