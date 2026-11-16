@@ -64,7 +64,7 @@ Solver settings (in `IKSolver::solveWith`):
 | Min joint increment | 1e-15 | Give up if the solver stops making progress |
 
 KDL references:
-- [KDL API docs](https://docs.orocos.org/kdl/api.html)
+- [KDL API docs](https://docs.orocos.org/kdl/overview.html)
 - [kdl_parser (ROS 2)](https://github.com/ros/kdl_parser)
 
 # Solver Design
