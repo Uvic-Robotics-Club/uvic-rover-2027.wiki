@@ -52,4 +52,41 @@ The two Rocket M2s form one wireless bridge on 2.4 GHz: an **access point** on t
 - Build and test a normal 802.11n bridge first. Then test airMAX and TDMA scheduling on and off (ping, iperf3, video stream, with some interference on the channel). Keep the setting with lower, steadier latency. 
 - Measure signal strength and throughput at the real distance once the rover is built, and check airOS's distance and ACK timeout settings.
 
- 
+# ROS2 and DDS over the Link
+ROS2 Jazzy will be tested with the default middleware (Fast DDS) where each side (base and rover) will have fixed IPs. The communication layer will be built so the middleware can be swapped seamlessly for benchmarking. Everything is done using UDP (which is the default on ROS2).
+
+### Discovery
+- DDS nodes find each other by multicast by default which is risky over a noise radio link.
+- Jazzy lets us skip multicast: set `ROS_STATIC_PEERS` to a list of IP addresses. This is handled on both sides so that ROS2 knows where to go to find different nodes.
+    - Note that `ROS_STATIC_PEERS` is not supported by rmw_zenoh (a different ROS2 middleware).
+- Domain ID stays at the `default ROS_DOMAIN_ID=0`.
+
+### Middleware to Benchmark
+The middleware is picked with the `RMW_IMPLEMENTATION` environment variable, so the code should not depend on one.
+
+| Candidate | Discovery | Notes |
+| --------- | --------- | ----- |
+| Fast DDS, Simple Discovery | Multicast or static peers | Default. Least amount of setup. It's discovery server is a fallback if multicast problems persist | Needs a router running plus its own session config. Binaries exist for Jazzy. |
+| Cyclone DDS | Unicast peers through XML | This is likely the preferred solution. | 
+| Zenoh | Through a Zenoh router |
+
+- Zenoh finds peers through a router rather than a DDS multicast.
+- Measure each one with the same tests: ping, iperf3 and ROS network diagnostics under video plus telemetry load. Record latency, bandwidth and packet loss, and also how long reconnection takes after a forced drop.
+- Before the rover is built, use tc/netem to simulate bandwidth limits and latency and loss.
+
+### Docker and Jetson
+- Docker's default bridge network doesn't forward multicast, so run the Jetson container with host networking (--network host).
+- If container networking keeps failing, install ROS2 natively on the Jetson.
+
+### QoS Settings
+| Traffic | Reliability | Why |
+| ------- | ----------- | --- |
+| Video | `BEST_EFFORT` | A dropped frame is better than a stalled stream. |
+| Fast Telemetry | `BEST_EFFORT` | The next sample replaces a lost one. |
+| E-stop | `RELIABLE` | A lost message here is not acceptable. If E-stop is triggered it must reach the Rover. |
+| Drive and arm commands | `RELIABLE` | The drive watchdog stops the rover if commands stop for 0.2 s or more which covers a lost message. |
+
+### Other Notes
+- Assign fixed IPs to the laptop and the Jetson.
+- Test host networking on the Jetson in Docker.
+- Decide whether video travels as ROS image topics or through a separate stream.
