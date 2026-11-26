@@ -21,3 +21,35 @@ At competition, the laptop reaches the rover through CIRC's backhaul, a PoE inje
 - How are Port A and B physically presented (a jack on a box or a bare cable end)?
 - Does CIRC supply any patch cables beyond the long backhaul cable?
 
+# Radio Link
+The two Rocket M2s form one wireless bridge on 2.4 GHz: an **access point** on the mast and a **station** on the rover. The rover is expected to be a few kms from the operator tent, out of sight.
+
+### Roles and Bridging
+|  | Base Rocket M2 | Rover Rocket M2 |
+| - | -------------- | --------------- |
+| Location | Antenna Mast | Rover |
+| Wireless Mode | Access Point | Station |
+| Network Mode | Bridge | Bridge |
+| Job | Picks the channel, accepts the rover | Scans for the AP (access point) and follows its channel |
+
+- A plain Wi-Fi client can only pass traffic for its own MAC address. The Jetson has its own MAC address so enable WDS (transparent bridge mode) on both radios, or the Jetson's frames may be dropped.
+- If the link comes up but the laptop can't ping the Jetson, check WDS first.
+
+### Channels
+- Canada allows 2.5 GHz channels 1 to 11 only. At 20 MHz width, only 1, 6, and 11 don't overlap (in terms of channel frequency range).
+- CIRC's reserved channels are all 5 GHz, so they don't apply to the Rocket M2. CIRC could still be noisy therefore we may need to coordinate with other teams to ensure our channel has little noise.
+- Start at 20 MHz width. Use AirView on site to see which of 1, 6, 11 is quietest and negotiate with nearby teams.
+- The AP sets the channel and the station follows it.
+
+### ISED Power Limits
+- Omnidirectional systems at 2.4 GHz may not exceed 4 W EIRP (36 dBm). Our omni antennas are 10 or 13 dBi, so the radio's output power has to be turned down.
+- EIRP = transmit power + antenna gain - cable loss. With a 13 dBi antenna the radio output is at most about 23 dBm, and about 26 dBm with 10 dBi.
+- The Rocket M2's maximum output is about 28 dBm.
+- The cap applies to each radio separately, including the rover's.
+- A weak rover antenna limits the link in both directions, so extra mast power will not fix it.
+
+### Other Notes
+- Build and test a normal 802.11n bridge first. Then test airMAX and TDMA scheduling on and off (ping, iperf3, video stream, with some interference on the channel). Keep the setting with lower, steadier latency. 
+- Measure signal strength and throughput at the real distance once the rover is built, and check airOS's distance and ACK timeout settings.
+
+ 
