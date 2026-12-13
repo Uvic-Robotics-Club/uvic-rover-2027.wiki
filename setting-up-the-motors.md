@@ -1,5 +1,7 @@
 > Note: Bench testing was done on a Windows laptop with WSL. The Jetson setup follows the same idea, with the packages installed in the Docker container (see the last section).
 
+**REFER TO THIS REPOSITORY FOR FULL CODE:** https://github.com/Uvic-Robotics-Club/phidget-driver
+
 **For Connection:** The controller plugs into a VINT Hub (6 ports) over a VINT cable, and the hub connects to the computer by USB. The controller on its own has no USB port.
 
 ### 1. Windows: Install the Phidget Drivers and Control Panel
