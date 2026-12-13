@@ -78,6 +78,7 @@ By default, position is in raw hall-sensor counts. To get wheel rotations:
 2. Turn the output shaft (wheel) by hand exactly one full turn, three times, and record the count change each time.
 3. Average the counts and set rescale_factor = 1 / average_counts.
 
+The following script has a hardcoded `from test import MotorDriver, MotorConfig`. That is because the full script was saved as test (shown in Section 7). 
 ```
 from test import MotorDriver, MotorConfig
 
